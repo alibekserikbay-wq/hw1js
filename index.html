@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Roman Numeral Converter</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #e5e5e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .box {
+        background: #1b1d3a;
+        padding: 30px;
+        border-radius: 10px;
+        width: 350px;
+        text-align: center;
+        color: white;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 320px;
+        padding: 15px;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      button {
+        width: 320px;
+        padding: 15px;
+        font-size: 20px;
+        background: orange;
+        border: none;
+        cursor: pointer;
+      }
+
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        background: #0f1028;
+        font-size: 28px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h1>Roman Numeral Converter</h1>
+
+      <p>Enter a Number:</p>
+      <input type="number" id="num" />
+
+      <button onclick="convert()">Convert</button>
+
+      <div class="result" id="result">---</div>
+    </div>
+
+    <script>
+      function convert() {
+        let number = document.getElementById("num").value;
+        let result = "";
+
+        let romans = [
+          { value: 1000, symbol: "M" },
+          { value: 900, symbol: "CM" },
+          { value: 500, symbol: "D" },
+          { value: 400, symbol: "CD" },
+          { value: 100, symbol: "C" },
+          { value: 90, symbol: "XC" },
+          { value: 50, symbol: "L" },
+          { value: 40, symbol: "XL" },
+          { value: 10, symbol: "X" },
+          { value: 9, symbol: "IX" },
+          { value: 5, symbol: "V" },
+          { value: 4, symbol: "IV" },
+          { value: 1, symbol: "I" },
+        ];
+
+        for (let i = 0; i < romans.length; i++) {
+          while (number >= romans[i].value) {
+            result += romans[i].symbol;
+            number -= romans[i].value;
+          }
+        }
+
+        document.getElementById("result").innerText = result;
+      }
+    </script>
+  </body>
+</html>
